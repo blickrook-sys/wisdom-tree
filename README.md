@@ -1,5 +1,5 @@
 <<<<<<< HEAD
-# Wisdom Tree — Field Atlas
+# Wisdom Tree
 
 A calm, editorial React + TypeScript + Tailwind web app for daily philosophical reflection. Built with a Kyoto Field Atlas / museum folio aesthetic.
 
