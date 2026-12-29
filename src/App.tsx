@@ -39,6 +39,7 @@ const TABS: { id: Tab; label: string; shortcut: string; icon: React.ReactNode }[
 function App() {
   const [activeTab, setActiveTab] = useState<Tab>('today');
   const [branchScroll, setBranchScroll] = useState<string | null>(null);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [modalState, setModalState] = useState({
     isOpen: false,
     entry: null as Entry | null,
@@ -85,6 +86,7 @@ function App() {
 
   const handleTabChange = useCallback((tab: Tab) => {
     setActiveTab(tab);
+    setIsDrawerOpen(false);
   }, []);
 
   const handleOpenModal = useCallback((entry: Entry) => {
@@ -141,6 +143,15 @@ function App() {
           ))}
         </nav>
         <ThemeToggle />
+        <button
+          className="mobile-drawer-trigger"
+          onClick={() => setIsDrawerOpen(true)}
+          aria-label="Open sections menu"
+          aria-expanded={isDrawerOpen}
+          type="button"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
       </header>
 
       <main id="main-content" role="main">
@@ -207,6 +218,34 @@ function App() {
           </button>
         ))}
       </nav>
+
+      {isDrawerOpen && (
+        <div
+          className="mobile-drawer-overlay"
+          onClick={() => setIsDrawerOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+      <div
+        className={`mobile-drawer-panel ${isDrawerOpen ? 'open' : ''}`}
+        role="navigation"
+        aria-label="Sections"
+      >
+        {TABS.map(({ id, label, shortcut, icon }) => (
+          <button
+            key={id}
+            className={`mobile-drawer-btn ${activeTab === id ? 'active' : ''}`}
+            onClick={() => handleTabChange(id)}
+            role="tab"
+            aria-selected={activeTab === id}
+            aria-controls={`panel-${id}`}
+            data-shortcut={shortcut}
+          >
+            {icon}
+            <span>{label}</span>
+          </button>
+        ))}
+      </div>
 
       <Modal
         isOpen={modalState.isOpen}

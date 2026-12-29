@@ -9,9 +9,35 @@ const ALL_ENTRIES: Entry[] = [...THINKERS, ...SCHOOLS];
 // Derive a crisp, complete short takeaway for the anchor pill from the first
 // plain term — a full clause rather than an arbitrary 3-word fragment.
 const crispAnchor = (text: string): string => {
-  const sentence = text.split('. ')[0].split('.')[0].trim();
-  if (sentence.length <= 34) return sentence;
-  return sentence.slice(0, 34).replace(/\s+\S*$/, '') || sentence;
+  // Take the first sentence
+  let sentence = text.split('. ')[0].split('.')[0].trim();
+
+  // Strip parenthetical content for brevity
+  const parenIdx = sentence.indexOf('(');
+  if (parenIdx > 8) {
+    sentence = sentence.slice(0, parenIdx).trim();
+  }
+
+  // Split on em-dash for a shorter, punchier phrase
+  const dashIdx = sentence.indexOf(' — ');
+  if (dashIdx > 8 && dashIdx < 45) {
+    sentence = sentence.slice(0, dashIdx).trim();
+  }
+
+  // If still too long, try comma-separated clauses
+  if (sentence.length > 45) {
+    const commaIdx = sentence.indexOf(', ');
+    if (commaIdx > 8 && commaIdx < 45) {
+      sentence = sentence.slice(0, commaIdx).trim();
+    }
+  }
+
+  // Capitalize first letter
+  if (sentence.length > 0) {
+    sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1);
+  }
+
+  return sentence || 'Remember This';
 };
 
 export const useTodayCard = (cardIndex: number, cardDate: string) => {

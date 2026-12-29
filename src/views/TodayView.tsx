@@ -102,13 +102,16 @@ export const TodayView = () => {
 
   return (
     <>
-      <div className="greeting">
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', minWidth: 0 }}>
-          <div className="greeting-title">{greeting}</div>
-          <div className="ambient-date">{formatDate(today)}</div>
-          <span aria-hidden="true" style={{ color: 'var(--accent-sage)', font: '1.7rem var(--font-serif)' }}>枝</span>
+      <header className="today-masthead">
+        <div className="today-masthead-row">
+          <div>
+            <h2 className="today-greeting">{greeting}</h2>
+            <div className="today-date">{formatDate(today)}</div>
+          </div>
+          <span aria-hidden="true" className="today-emblem">枝</span>
         </div>
-      </div>
+      </header>
+      <hr className="today-rule" aria-hidden="true" />
 
       <article className="card today-specimen" aria-live="polite">
         <div
@@ -157,14 +160,17 @@ export const TodayView = () => {
               </div>
               <div className="anchor-badge">{cardData.anchor}</div>
               <blockquote className="quote-block">"{cardData.quote}"</blockquote>
-              <button className="btn btn-ghost quote-download" type="button" onClick={handleDownloadQuote}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-                Download quote card as PNG
-              </button>
-              <button className="flip-toggle" type="button" aria-pressed={isFlipped} onClick={() => setIsFlipped(!isFlipped)}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" style={{ width: 18, height: 18, flexShrink: 0 }}><path d="M17 17V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v12"/><path d="M12 19v-5l-3-3"/></svg>
-                Flip to Field Notes
-              </button>
+              <p className="quote-attribution">Tradition: {entry!.tradition} · {entry!.era}</p>
+              <div className="specimen-top-actions">
+                <button className="btn btn-ghost quote-download" type="button" onClick={handleDownloadQuote}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                  Download quote card as PNG
+                </button>
+                <button className="flip-toggle" type="button" aria-pressed={isFlipped} onClick={() => setIsFlipped(!isFlipped)}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" style={{ width: 18, height: 18, flexShrink: 0 }}><path d="M17 17V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v12"/><path d="M12 19v-5l-3-3"/></svg>
+                  Flip to Field Notes
+                </button>
+              </div>
 
               <div className="btn-group specimen-actions" role="group" aria-label="Today actions">
                 <button className="btn btn-primary" type="button" onClick={handleMarkPracticed}>
