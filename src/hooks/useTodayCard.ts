@@ -20,16 +20,21 @@ const crispAnchor = (text: string): string => {
 
   // Split on em-dash for a shorter, punchier phrase
   const dashIdx = sentence.indexOf(' — ');
-  if (dashIdx > 8 && dashIdx < 45) {
+  if (dashIdx > 8) {
     sentence = sentence.slice(0, dashIdx).trim();
   }
 
   // If still too long, try comma-separated clauses
   if (sentence.length > 45) {
     const commaIdx = sentence.indexOf(', ');
-    if (commaIdx > 8 && commaIdx < 45) {
+    if (commaIdx > 8) {
       sentence = sentence.slice(0, commaIdx).trim();
     }
+  }
+
+  // Hard cap: if still too long, truncate at the nearest word boundary
+  if (sentence.length > 45) {
+    sentence = sentence.slice(0, 45).replace(/\s+\S*$/, '').trim();
   }
 
   // Capitalize first letter
