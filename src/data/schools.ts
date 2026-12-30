@@ -300,7 +300,7 @@ export const SCHOOLS: School[] = SCHOOL_SEEDS.map(([id, name, tradition, era, br
   commonMisconception,
   opposes: 'A one-size-fits-all answer that ignores the conditions and people involved.',
   practice: 'For one minute, apply this maxim to a real choice: "' + quote + '" Name one small next step.',
-  anchor: concept.split('. ')[0].split('.')[0].trim(),
+  anchor: concept.split(/\s+/).slice(0, 3).join(' '),
   connections: [
     ...keyThinkers.map(target => ({ type: 'pairs' as const, target, label: 'Related thinker: ' + (target) })),
     { type: 'contrasts' as const, target: 'stoicism', label: 'Compare with Stoicism' }
@@ -328,6 +328,5 @@ export const getSchoolsByTradition = (tradition: string): School[] => {
 };
 
 export const getAllEntries = () => {
-  // This will be combined with thinkers in the main data file
   return SCHOOLS;
 };

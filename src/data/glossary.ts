@@ -33,6 +33,9 @@ export const GLOSSARY: Record<string, string> = {
   postmodernism: 'Skepticism toward universal truths; language and power shape what counts as knowledge.',
   positivism: 'Only publicly testable, scientific evidence counts as genuine knowledge.',
   dialectic: 'Finding truth through the clash and resolution of opposing ideas.',
+  'reserve clause': "The Stoic practice of acting with full effort while accepting the result may not go your way — 'I will do my best, and the outcome is not mine.'",
+  'premeditatio malorum': "Stoic premeditation of adversity — thinking through what could go wrong so you're not shaken when it does.",
+  'vertical relationships': "Adler's term for relating by rank — superior/inferior — which fuels pride and comparison; the alternative is horizontal relating as equals.",
 
   // Thinker-specific terms used in the data
   'will to meaning': "Frankl's idea that humans are primarily driven to find meaning, not pleasure or power.",
