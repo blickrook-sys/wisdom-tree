@@ -7,34 +7,18 @@ import type { Thinker, School, Entry } from '../types';
 const ALL_ENTRIES: Entry[] = [...THINKERS, ...SCHOOLS];
 
 // Derive a crisp, complete short takeaway for the anchor pill from the first
-// plain term — a full clause rather than an arbitrary 3-word fragment.
+// plain term — a full clause rather than an arbitrary fragment. The badge now
+// wraps, so we can show a complete first sentence instead of cutting it off.
 const crispAnchor = (text: string): string => {
-  // Take the first sentence
+  // Take the first complete sentence.
   let sentence = text.split('. ')[0].split('.')[0].trim();
 
-  // Strip parenthetical content for brevity
-  const parenIdx = sentence.indexOf('(');
-  if (parenIdx > 8) {
-    sentence = sentence.slice(0, parenIdx).trim();
-  }
+  // Don't split on em-dash — that removes half the statement.
+  // Don't strip parentheticals aggressively — short clarifications add value.
 
-  // Split on em-dash for a shorter, punchier phrase
-  const dashIdx = sentence.indexOf(' — ');
-  if (dashIdx > 8) {
-    sentence = sentence.slice(0, dashIdx).trim();
-  }
-
-  // If still too long, try comma-separated clauses
-  if (sentence.length > 45) {
-    const commaIdx = sentence.indexOf(', ');
-    if (commaIdx > 8) {
-      sentence = sentence.slice(0, commaIdx).trim();
-    }
-  }
-
-  // Hard cap: if still too long, truncate at the nearest word boundary
-  if (sentence.length > 45) {
-    sentence = sentence.slice(0, 45).replace(/\s+\S*$/, '').trim();
+  // Cap at a readable pill length; text wraps so longer is fine.
+  if (sentence.length > 80) {
+    sentence = sentence.slice(0, 80).replace(/\s+\S*$/, '').trim();
   }
 
   // Capitalize first letter

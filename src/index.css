@@ -693,12 +693,10 @@
   }
 
   .anchor-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-    padding: 0.35rem 0.75rem;
+    display: inline-block;
+    width: fit-content;
     max-width: 100%;
+    padding: 0.35rem 0.75rem;
     background: color-mix(in srgb, var(--accent-amber) 12%, transparent);
     border: 1px solid var(--accent-amber);
     border-radius: var(--radius-pill);
@@ -711,8 +709,9 @@
     line-height: 1.4;
     overflow-wrap: anywhere;
     overflow: visible;
+    vertical-align: middle;
   }
-  .anchor-badge::before { content: '✱'; font-size: 0.7rem; line-height: 1; }
+  .anchor-badge::before { content: '✱'; font-size: 0.7rem; line-height: 1; margin-right: 0.4rem; }
 
   .quote-block {
     font-family: var(--font-serif);
