@@ -697,6 +697,7 @@
     align-items: center;
     gap: 0.4rem;
     flex-wrap: wrap;
+    width: fit-content;
     max-width: 100%;
     padding: 0.35rem 0.75rem;
     background: color-mix(in srgb, var(--accent-amber) 12%, transparent);
