@@ -696,7 +696,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    flex-wrap: wrap;
     padding: 0.35rem 0.75rem;
+    max-width: 100%;
     background: color-mix(in srgb, var(--accent-amber) 12%, transparent);
     border: 1px solid var(--accent-amber);
     border-radius: var(--radius-pill);
@@ -707,6 +709,7 @@
     margin-top: 0.5rem;
     white-space: normal;
     line-height: 1.4;
+    overflow-wrap: anywhere;
     overflow: visible;
   }
   .anchor-badge::before { content: '✱'; font-size: 0.7rem; line-height: 1; }
