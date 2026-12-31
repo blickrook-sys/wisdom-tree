@@ -693,12 +693,8 @@
   }
 
   .anchor-badge {
-    display: inline-flex;
-    align-items: flex-start;
-    gap: 0.4rem;
-    flex-wrap: wrap;
+    display: inline-block;
     max-width: 100%;
-    min-width: 0;
     padding: 0.35rem 0.75rem;
     background: color-mix(in srgb, var(--accent-amber) 12%, transparent);
     border: 1px solid var(--accent-amber);
@@ -711,8 +707,11 @@
     line-height: 1.4;
     overflow-wrap: break-word;
     word-break: break-word;
+    white-space: normal;
+    vertical-align: middle;
   }
   .anchor-text {
+    display: block;
     overflow-wrap: break-word;
     word-break: break-word;
     white-space: normal;
