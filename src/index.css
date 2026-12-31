@@ -694,7 +694,7 @@
 
   .anchor-badge {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.4rem;
     flex-wrap: wrap;
     max-width: 100%;
@@ -708,12 +708,14 @@
     font-weight: 600;
     color: var(--accent-amber);
     margin-top: 0.5rem;
-    white-space: normal;
     line-height: 1.4;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     word-break: break-word;
-    overflow: visible;
-    vertical-align: middle;
+  }
+  .anchor-text {
+    overflow-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
   }
   .anchor-badge::before { content: '✱'; font-size: 0.7rem; line-height: 1; margin-right: 0.4rem; }
 

@@ -158,7 +158,7 @@ export const TodayView = () => {
                   <p className="specimen-concept">{cardData.concept}</p>
                 </div>
               </div>
-              <div className="anchor-badge">{cardData.anchor}</div>
+              <div className="anchor-badge"><span className="anchor-text">{cardData.anchor}</span></div>
               <blockquote className="quote-block">"{cardData.quote}"</blockquote>
               <p className="quote-attribution">Tradition: {entry!.tradition} · {entry!.era}</p>
               <div className="specimen-top-actions">
